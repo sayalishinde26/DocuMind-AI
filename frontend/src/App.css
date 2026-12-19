@@ -1,0 +1,184 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f6fc;
+  color: #20213a;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  width: 250px;
+  background: #17172f;
+  color: white;
+  padding: 30px 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  margin-bottom: 45px;
+}
+
+.logo span {
+  color: #a78bfa;
+}
+
+.nav-title {
+  color: #9292ae;
+  font-size: 11px;
+  margin: 25px 0 12px;
+  letter-spacing: 1.5px;
+}
+
+.nav-item {
+  padding: 13px 15px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  color: #c6c6d9;
+  cursor: pointer;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  background: #38345d;
+  color: white;
+}
+
+.main {
+  flex: 1;
+  padding: 40px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.topbar h1 {
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.topbar p {
+  color: #85859b;
+  margin-top: 8px;
+}
+
+.profile {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.hero-card {
+  background: linear-gradient(120deg, #635bdb, #9275ed);
+  color: white;
+  padding: 35px;
+  border-radius: 22px;
+  margin-bottom: 30px;
+  box-shadow: 0 12px 30px #635bdb30;
+}
+
+.hero-card h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.hero-card p {
+  color: #eeebff;
+  line-height: 1.7;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 30px 0 18px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid #eeeef5;
+  transition: 0.25s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #25234b12;
+}
+
+.feature-icon {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.feature-card p {
+  color: #85859b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.action-btn {
+  background: #6d5ce7;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  margin-top: 18px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.action-btn:hover {
+  background: #5142c4;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 75px;
+    padding: 20px 8px;
+  }
+
+  .logo {
+    font-size: 13px;
+  }
+
+  .nav-item {
+    font-size: 11px;
+    padding: 10px 5px;
+  }
+
+  .main {
+    padding: 20px;
+  }
+}
