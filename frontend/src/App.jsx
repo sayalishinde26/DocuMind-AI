@@ -1,114 +1,160 @@
+
 import { useState } from 'react'
 import './App.css'
 
 function App() {
   const [active, setActive] = useState('Dashboard')
+  const [file, setFile] = useState(null)
+  const [result, setResult] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const menu = [
-    { name: 'Dashboard', icon: '🏠' },
-    { name: 'PDF Chat', icon: '📄' },
-    { name: 'Exam Prep AI', icon: '🎓' },
-    { name: 'Previous Papers', icon: '📚' },
-    { name: 'Study Notes', icon: '📝' },
-    { name: 'Mock Tests', icon: '✍️' },
+    ['🏠', 'Dashboard'],
+    ['📄', 'PDF Chat'],
+    ['🎓', 'Exam Preparation'],
+    ['📚', 'Previous Papers'],
+    ['📝', 'Study Notes'],
+    ['✍️', 'Mock Tests'],
   ]
 
+  const uploadPDF = async () => {
+    if (!file) {
+      setError('Please select a PDF first.')
+      return
+    }
+
+    const formData = new FormData()
+    formData.append('file', file)
+
+    setLoading(true)
+    setError('')
+    setResult(null)
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/upload-pdf', {
+        method: 'POST',
+        body: formData,
+      })
+
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.detail || 'Upload failed')
+
+      setResult(data)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const features = [
-    {
-      icon: '📄',
-      title: 'Chat with PDF',
-      description: 'Upload your documents and ask questions to understand them quickly.',
-      button: 'Upload PDF',
-    },
-    {
-      icon: '🎓',
-      title: 'Exam Preparation',
-      description: 'Generate exam-oriented answers based on marks and important topics.',
-      button: 'Start Preparing',
-    },
-    {
-      icon: '📚',
-      title: 'Previous Year Papers',
-      description: 'Explore question papers and identify frequently repeated questions.',
-      button: 'Explore Papers',
-    },
-    {
-      icon: '📝',
-      title: 'Smart Study Notes',
-      description: 'Create concise revision notes from your study materials.',
-      button: 'Create Notes',
-    },
+    ['🎓', 'Exam Preparation', 'Prepare exam-oriented answers according to marks.'],
+    ['📚', 'Previous Papers', 'Explore previous year question papers.'],
+    ['📝', 'Study Notes', 'Create simple and useful revision notes.'],
+    ['✍️', 'Mock Tests', 'Test your knowledge with practice questions.'],
   ]
 
   return (
-    <div className="app">
+    <div className="app-layout">
       <aside className="sidebar">
-        <div className="logo">DocuMind<span> AI.</span></div>
+        <div className="brand">DocuMind <span>AI.</span></div>
+        <p className="menu-heading">MAIN MENU</p>
 
-        <p className="nav-title">MENU</p>
-
-        {menu.map((item) => (
-          <div
-            key={item.name}
-            className={`nav-item ${active === item.name ? 'active' : ''}`}
-            onClick={() => setActive(item.name)}
+        {menu.map(([icon, name]) => (
+          <button
+            key={name}
+            className={`nav-item ${active === name ? 'active' : ''}`}
+            onClick={() => setActive(name)}
           >
-            {item.icon} &nbsp; {item.name}
-          </div>
+            <span>{icon}</span> {name}
+          </button>
         ))}
 
-        <p className="nav-title">YOUR ACCOUNT</p>
-        <div className="nav-item">⚙️ &nbsp; Settings</div>
-        <div className="nav-item">❓ &nbsp; Help Center</div>
+        <div className="sidebar-bottom">
+          <div className="student-avatar">S</div>
+          <div>
+            <strong>Student</strong>
+            <small>Learning Workspace</small>
+          </div>
+        </div>
       </aside>
 
-      <main className="main">
+      <main className="main-content">
         <header className="topbar">
           <div>
             <h1>{active}</h1>
-            <p>Your personal AI-powered study workspace.</p>
+            <p>Your personal AI-powered study space.</p>
           </div>
-          <div className="profile">👤 Student</div>
+          <div className="top-profile">👋 Hello, Student</div>
         </header>
 
-        <section className="hero-card">
-          <h2>Learn Smarter with DocuMind AI ✨</h2>
-          <p>
-            Your intelligent study companion. Understand PDFs, prepare for
-            exams, discover important questions and study with confidence.
-          </p>
-          <button className="action-btn" onClick={() => setActive('PDF Chat')}>
-            Get Started →
-          </button>
+        <section className="welcome-banner">
+          <div>
+            <span className="welcome-tag">YOUR AI STUDY COMPANION</span>
+            <h2>Learn Smarter.<br />Achieve More. ✨</h2>
+            <p>Understand documents, prepare for exams and make learning easier with DocuMind AI.</p>
+            <button onClick={() => setActive('PDF Chat')}>Explore PDF Chat →</button>
+          </div>
+          <div className="banner-art">📚</div>
         </section>
 
-        <h2 className="section-title">Your Learning Tools</h2>
-
-        <section className="cards">
-          {features.map((feature) => (
-            <div className="feature-card" key={feature.title}>
-              <div className="feature-icon">{feature.icon}</div>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-              <button
-                className="action-btn"
-                onClick={() => setActive(feature.title)}
-              >
-                {feature.button} →
-              </button>
+        <section className="section">
+          <div className="section-heading">
+            <div>
+              <h2>What would you like to do?</h2>
+              <p>Choose a tool to start learning.</p>
             </div>
-          ))}
+          </div>
+
+          <div className="feature-grid">
+            {features.map(([icon, title, description]) => (
+              <button className="feature-card" key={title} onClick={() => setActive(title)}>
+                <span className="feature-icon">{icon}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <span className="card-link">Explore tool →</span>
+              </button>
+            ))}
+          </div>
         </section>
 
-        <h2 className="section-title">Your Study Space</h2>
+        <section className="upload-section">
+          <div>
+            <span className="upload-icon">📄</span>
+            <h2>Chat with your PDF</h2>
+            <p>Upload your study material and let DocuMind AI extract its text.</p>
+          </div>
 
-        <section className="hero-card">
-          <h2>Ready for your next exam? 🚀</h2>
-          <p>
-            Organize your learning, revise important topics and make every
-            study session count.
-          </p>
+          <div className="upload-box">
+            <input
+              type="file"
+              accept=".pdf,application/pdf"
+              onChange={(e) => {
+                setFile(e.target.files[0])
+                setError('')
+                setResult(null)
+              }}
+            />
+            <button onClick={uploadPDF} disabled={loading}>
+              {loading ? 'Uploading...' : 'Upload PDF'}
+            </button>
+            {file && <p>Selected: {file.name}</p>}
+            {error && <p className="error">{error}</p>}
+          </div>
         </section>
+
+        {result && (
+          <section className="result-card">
+            <h2>✅ PDF Uploaded Successfully!</h2>
+            <p>File: {result.filename}</p>
+            <p>Total pages: {result.total_pages}</p>
+            <h3>Extracted Text</h3>
+            <pre>{result.extracted_text || 'No readable text found in this PDF.'}</pre>
+          </section>
+        )}
+
+        <footer>Made with 💜 for smarter learning | DocuMind AI</footer>
       </main>
     </div>
   )
